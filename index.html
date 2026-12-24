@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>20 € PlayStation Gutschein – Frohe Weihnachten</title>
+  <style>
+    /* =========================================================
+       BASIS & FARBVARIABLEN (PLAYSTATION-STIL)
+       ========================================================= */
+    :root {
+      --bg-deep: #02081a;
+      --bg-mid: #002266;
+      --bg-bright: #003791;
+      --ps-blue: #0070d1;
+      --ps-cyan: #00a8ff;
+      --ps-triangle: #00e676;
+      --ps-circle: #ff4d6d;
+      --ps-cross: #4da8da;
+      --ps-square: #e07be0;
+      --text-main: #ffffff;
+      --text-muted: #a9c6e8;
+      --card-radius: 26px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(0, 112, 209, 0.38) 0%, rgba(0, 55, 145, 0.22) 38%, transparent 72%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-bright) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* =========================================================
+       HINTERGRUND: SCHWEBENDE PLAYSTATION-SYMBOLE
+       ========================================================= */
+    .bg-symbols {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-symbol {
+      position: absolute;
+      bottom: -60px;
+      opacity: 0;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.16;
+      }
+      85% {
+        opacity: 0.14;
+      }
+      100% {
+        transform: translateY(-115dvh) rotate(220deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================
+       OVERLAYS FÜR AUFDECK-ANIMATION (CANVAS, BLITZ, WELLE)
+       ========================================================= */
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      background: radial-gradient(circle at 50% 50%, rgba(180, 230, 255, 0.85) 0%, rgba(0, 168, 255, 0.3) 40%, transparent 72%);
+      opacity: 0;
+    }
+
+    .flash-overlay.active {
+      animation: flashPulse 0.65s ease-out forwards;
+    }
+
+    @keyframes flashPulse {
+      0% { opacity: 0; transform: scale(0.85); }
+      25% { opacity: 0.85; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+
+    .shockwave {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(110, 210, 255, 0.9);
+      box-shadow: 0 0 28px rgba(0, 168, 255, 0.85), inset 0 0 18px rgba(0, 168, 255, 0.55);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 26;
+    }
+
+    .shockwave.active {
+      animation: shockwaveExpand 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shockwaveExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(22);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================
+       OBERE RECHTE ECKE: DEZENTE RUNDE ICON-BUTTONS
+       ========================================================= */
+    .top-controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(2, 12, 36, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #dceeff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .circle-btn:hover {
+      background: rgba(0, 80, 184, 0.55);
+      border-color: rgba(110, 200, 255, 0.5);
+    }
+
+    .circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .circle-btn.hidden-btn {
+      display: none;
+    }
+
+    /* =========================================================
+       ZENTRIERTER STAGE-CONTAINER
+       ========================================================= */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 400px;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    /* =========================================================
+       ZUSTAND 1: STARTKARTE (MINIMALISTISCH)
+       ========================================================= */
+    .start-card {
+      width: 100%;
+      max-width: 380px;
+      min-height: 255px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(145deg, rgba(0, 68, 165, 0.72) 0%, rgba(2, 18, 52, 0.86) 100%);
+      border: 1.5px solid rgba(100, 195, 255, 0.38);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 44px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 42px rgba(0, 112, 209, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .start-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(130, 212, 255, 0.6);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(0, 145, 255, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .start-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Sanfter Lichtschimmer über die Startkarte */
+    .start-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(160, 225, 255, 0.16) 50%, transparent 65%);
+      transform: translateX(-70%);
+      animation: cardSheen 4.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes cardSheen {
+      0% { transform: translateX(-75%); }
+      55%, 100% { transform: translateX(75%); }
+    }
+
+    .start-card.opening {
+      animation: startExit 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes startExit {
+      0% { transform: scale(1) rotateY(0deg); opacity: 1; }
+      35% { transform: scale(0.94) rotateY(-12deg); opacity: 1; }
+      100% { transform: scale(1.18) rotateY(65deg); opacity: 0; }
+    }
+
+    .start-card.hidden {
+      display: none;
+    }
+
+    .symbol-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ps-icon {
+      width: 36px;
+      height: 36px;
+      animation: pulseSymbol 2.6s infinite ease-in-out;
+    }
+
+    .ps-icon.tri { color: var(--ps-triangle); animation-delay: 0s; filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.65)); }
+    .ps-icon.cir { color: var(--ps-circle); animation-delay: 0.3s; filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.65)); }
+    .ps-icon.cro { color: var(--ps-cross); animation-delay: 0.6s; filter: drop-shadow(0 0 10px rgba(77, 168, 218, 0.65)); }
+    .ps-icon.squ { color: var(--ps-square); animation-delay: 0.9s; filter: drop-shadow(0 0 10px rgba(224, 123, 224, 0.65)); }
+
+    @keyframes pulseSymbol {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.88; }
+      50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    }
+
+    .start-title {
+      position: relative;
+      z-index: 2;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      background: linear-gradient(180deg, #ffffff 30%, #cce8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* =========================================================
+       ZUSTAND 2: AUFGEDECKTE 20 € PSN-GUTSCHEINKARTE
+       ========================================================= */
+    .voucher-card {
+      width: 100%;
+      max-width: 400px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(155deg, #0052bd 0%, #002a72 52%, #021134 100%);
+      border: 1.5px solid rgba(115, 200, 255, 0.45);
+      padding: 24px 22px;
+      position: relative;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.62),
+        0 0 46px rgba(0, 112, 209, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.36);
+    }
+
+    .voucher-card.visible {
+      display: flex;
+      animation: voucherReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes voucherReveal {
+      0% {
+        opacity: 0;
+        transform: rotateY(-70deg) scale(0.78);
+      }
+      65% {
+        opacity: 1;
+        transform: rotateY(7deg) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    /* Feiner metallischer Glanzstreifen */
+    .voucher-card::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(
+        115deg,
+        transparent 36%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(0, 210, 255, 0.16) 50%,
+        rgba(224, 123, 224, 0.1) 55%,
+        transparent 64%
+      );
+      animation: holoSweep 6s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes holoSweep {
+      0% { transform: translateX(-45%) rotate(8deg); }
+      100% { transform: translateX(45%) rotate(8deg); }
+    }
+
+    /* Dezente PS-Symbole im Kartenhintergrund */
+    .card-bg-pattern {
+      position: absolute;
+      right: -10px;
+      top: 52px;
+      opacity: 0.08;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(2, 40px);
+      gap: 10px;
+      transform: rotate(12deg);
+    }
+
+    /* Header der Gutscheinkarte */
+    .voucher-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ps-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .ps-brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      place-items: center;
+      padding: 6px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .ps-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .ps-brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .ps-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .xmas-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #d8eeff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Prominenter 20 € Wert */
+    .voucher-value {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 6px 0 2px;
+    }
+
+    .value-amount {
+      font-size: 4.1rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 22%, #b5e0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(0, 168, 255, 0.45));
+    }
+
+    /* Code-Bereich */
+    .code-section {
+      position: relative;
+      z-index: 2;
+      background: rgba(2, 12, 36, 0.62);
+      border: 1px solid rgba(0, 168, 255, 0.34);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .code-input {
+      width: 100%;
+      background: rgba(0, 24, 68, 0.85);
+      border: 1.5px solid rgba(0, 168, 255, 0.48);
+      border-radius: 12px;
+      padding: 14px 10px;
+      color: #ffffff;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .code-input:focus {
+      border-color: #33c9ff;
+      box-shadow: 0 0 0 3px rgba(0, 168, 255, 0.28);
+    }
+
+    .code-input[readonly] {
+      background: rgba(2, 16, 46, 0.78);
+      border-color: rgba(255, 255, 255, 0.16);
+      cursor: default;
+    }
+
+    .code-input::placeholder {
+      color: rgba(169, 198, 232, 0.42);
+      font-weight: 600;
+    }
+
+    /* Aktionszeile: Kopieren + Schloss/Bearbeiten */
+    .code-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .copy-btn {
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0070d1 0%, #009dff 100%);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 112, 209, 0.42);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .copy-btn.copied {
+      background: linear-gradient(135deg, #00b86b 0%, #00e676 100%);
+      color: #002112;
+      box-shadow: 0 6px 18px rgba(0, 230, 118, 0.38);
+    }
+
+    .lock-btn {
+      height: 46px;
+      min-width: 46px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .lock-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lock-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================
+       DEZENTER TOAST (STATT ALERT)
+       ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(2, 16, 46, 0.94);
+      border: 1px solid rgba(0, 168, 255, 0.5);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 360px) {
+      .start-title { font-size: 1.7rem; }
+      .value-amount { font-size: 3.5rem; }
+      .code-input { font-size: 1.08rem; letter-spacing: 0.09em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Schwebende PlayStation-Symbole im Hintergrund -->
+  <div class="bg-symbols" id="bgSymbols" aria-hidden="true"></div>
+
+  <!-- Partikel- & Licht-Overlays -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+  <div class="shockwave" id="shockwave" aria-hidden="true"></div>
+
+  <!-- Dezente Steuerung oben rechts: Replay & Ton -->
+  <div class="top-controls">
+    <button type="button" class="circle-btn hidden-btn" id="replayBtn" aria-label="Animation wiederholen" title="Animation wiederholen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"></polyline>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+      </svg>
+    </button>
+    <button type="button" class="circle-btn" id="soundToggleBtn" aria-label="Ton ein- oder ausschalten" title="Ton an/aus">
+      <svg id="soundOnSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="soundOffSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Perfekt zentrierter Haupt-Container -->
+  <main class="stage">
+
+    <!-- =====================================================
+         ZUSTAND 1: STARTKARTE (MINIMALISTISCH)
+         ===================================================== -->
+    <section class="start-card" id="startCard" role="button" tabindex="0" aria-label="Frohe Weihnachten – Gutschein öffnen">
+      <div class="symbol-row" aria-hidden="true">
+        <svg class="ps-icon tri" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+          <polygon points="16,4 28,26 4,26" />
+        </svg>
+        <svg class="ps-icon cir" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2">
+          <circle cx="16" cy="16" r="11" />
+        </svg>
+        <svg class="ps-icon cro" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+          <line x1="7" y1="7" x2="25" y2="25" />
+          <line x1="25" y1="7" x2="7" y2="25" />
+        </svg>
+        <svg class="ps-icon squ" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+          <rect x="6" y="6" width="20" height="20" rx="2" />
+        </svg>
+      </div>
+      <h1 class="start-title">Frohe Weihnachten</h1>
+    </section>
+
+    <!-- =====================================================
+         ZUSTAND 2: AUFGEDECKTE 20 € PSN-GUTSCHEINKARTE
+         ===================================================== -->
+    <section class="voucher-card" id="voucherCard" aria-live="polite">
+      <div class="card-bg-pattern" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2.6"><polygon points="16,4 28,26 4,26" /></svg>
+        <svg viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2.6"><circle cx="16" cy="16" r="11" /></svg>
+        <svg viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2.6"><line x1="7" y1="7" x2="25" y2="25" /><line x1="25" y1="7" x2="7" y2="25" /></svg>
+        <svg viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2.6"><rect x="6" y="6" width="20" height="20" rx="2" /></svg>
+      </div>
+
+      <header class="voucher-header">
+        <div class="ps-brand">
+          <div class="ps-brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="var(--ps-triangle)" stroke-width="4"><polygon points="16,4 28,26 4,26" /></svg>
+            <svg viewBox="0 0 32 32" fill="none" stroke="var(--ps-circle)" stroke-width="4"><circle cx="16" cy="16" r="10" /></svg>
+            <svg viewBox="0 0 32 32" fill="none" stroke="var(--ps-cross)" stroke-width="4"><line x1="6" y1="6" x2="26" y2="26" /><line x1="26" y1="6" x2="6" y2="26" /></svg>
+            <svg viewBox="0 0 32 32" fill="none" stroke="var(--ps-square)" stroke-width="4"><rect x="6" y="6" width="20" height="20" /></svg>
+          </div>
+          <div class="ps-brand-text">
+            <span class="ps-brand-title">PlayStation Store</span>
+            <span class="ps-brand-sub">PSN Guthaben</span>
+          </div>
+        </div>
+        <span class="xmas-tag">Frohe Weihnachten</span>
+      </header>
+
+      <div class="voucher-value">
+        <div class="value-amount">20 €</div>
+      </div>
+
+      <div class="code-section">
+        <input
+          type="text"
+          id="codeInput"
+          class="code-input"
+          maxlength="14"
+          placeholder="XXXX-XXXX-XXXX"
+          aria-label="PSN Gutscheincode"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          inputmode="text"
+        />
+
+        <div class="code-actions">
+          <button type="button" class="copy-btn" id="copyBtn">
+            <svg id="copyIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg id="checkIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="copyBtnText">Code kopieren</span>
+          </button>
+
+          <button type="button" class="lock-btn" id="lockToggleBtn" aria-label="Code sperren oder entsperren" title="Code sperren / bearbeiten">
+            <svg id="lockedSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <svg id="unlockedSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dezente Status-Meldung -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       HIER DEINEN 12-STELLIGEN PSN-CODE EINTRAGEN (OPTIONAL)
+       -------------------------------------------------------------------------
+       Beispiel: const MEIN_PSN_CODE = "ABCD-1234-EFGH";
+       Wenn leer (""), kann der Code direkt auf der Webseite eingegeben werden.
+       ========================================================================= */
+    const MEIN_PSN_CODE = "";
+
+    /* =========================================================================
+       DOM-REFERENZEN & ZUSTAND
+       ========================================================================= */
+    const startCard = document.getElementById("startCard");
+    const voucherCard = document.getElementById("voucherCard");
+    const flashOverlay = document.getElementById("flashOverlay");
+    const shockwave = document.getElementById("shockwave");
+    const codeInput = document.getElementById("codeInput");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyBtnText = document.getElementById("copyBtnText");
+    const copyIconSvg = document.getElementById("copyIconSvg");
+    const checkIconSvg = document.getElementById("checkIconSvg");
+    const lockToggleBtn = document.getElementById("lockToggleBtn");
+    const lockedSvg = document.getElementById("lockedSvg");
+    const unlockedSvg = document.getElementById("unlockedSvg");
+    const replayBtn = document.getElementById("replayBtn");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundOnSvg = document.getElementById("soundOnSvg");
+    const soundOffSvg = document.getElementById("soundOffSvg");
+    const toastEl = document.getElementById("toast");
+
+    let isAnimating = false;
+    let isLocked = false;
+    let soundEnabled = true;
+    let toastTimer = null;
+
+    /* =========================================================================
+       TOAST-MELDUNG
+       ========================================================================= */
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    /* =========================================================================
+       PSN-CODE FORMATIERUNG (XXXX-XXXX-XXXX) & SPERREN
+       ========================================================================= */
+    function formatPsnCode(raw) {
+      const cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      const chunks = cleaned.match(/.{1,4}/g);
+      return chunks ? chunks.join("-") : "";
+    }
+
+    function setLockState(locked) {
+      isLocked = locked;
+      codeInput.readOnly = locked;
+      lockedSvg.style.display = locked ? "block" : "none";
+      unlockedSvg.style.display = locked ? "none" : "block";
+      lockToggleBtn.setAttribute("title", locked ? "Code entsperren" : "Code sperren");
+    }
+
+    if (MEIN_PSN_CODE && MEIN_PSN_CODE.trim().length > 0) {
+      codeInput.value = formatPsnCode(MEIN_PSN_CODE);
+      setLockState(true);
+    } else {
+      setLockState(false);
+    }
+
+    codeInput.addEventListener("input", (e) => {
+      e.target.value = formatPsnCode(e.target.value);
+    });
+
+    lockToggleBtn.addEventListener("click", () => {
+      setLockState(!isLocked);
+      if (!isLocked) {
+        codeInput.focus();
+        showToast("Code kann bearbeitet werden");
+      } else {
+        showToast("Code gesperrt");
+      }
+    });
+
+    /* =========================================================================
+       CODE KOPIEREN (ZUVERLÄSSIG AUCH IN IFRAMES & MOBIL)
+       ========================================================================= */
+    copyBtn.addEventListener("click", () => {
+      const code = codeInput.value.trim();
+      if (!code) {
+        showToast("Bitte zuerst einen Code eingeben");
+        if (isLocked) setLockState(false);
+        codeInput.focus();
+        return;
+      }
+
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = code;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        helper.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        document.body.removeChild(helper);
+
+        copyBtn.classList.add("copied");
+        copyIconSvg.style.display = "none";
+        checkIconSvg.style.display = "block";
+        copyBtnText.textContent = "Kopiert!";
+        showToast("Code in Zwischenablage kopiert");
+
+        setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyIconSvg.style.display = "block";
+          checkIconSvg.style.display = "none";
+          copyBtnText.textContent = "Code kopieren";
+        }, 2000);
+      } catch (err) {
+        showToast("Bitte Code manuell kopieren");
+      }
+    });
+
+    /* =========================================================================
+       WEB AUDIO API: HARMONISCHER KONSOLEN-START-AKKORD
+       ========================================================================= */
+    function playConsoleChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const notes = [261.63, 329.63, 392.0, 493.88, 587.33];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.075, now + i * 0.04 + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.04 + 1.45);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 1.5);
+        });
+      } catch (e) {
+        // Audio-Fehler still ignorieren
+      }
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundOnSvg.style.display = soundEnabled ? "block" : "none";
+      soundOffSvg.style.display = soundEnabled ? "none" : "block";
+    });
+
+    /* =========================================================================
+       SCHWEBENDE HINTERGRUND-SYMBOLE
+       ========================================================================= */
+    const bgSymbolTypes = [
+      { color: "#00e676", svg: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="16,4 28,26 4,26"/></svg>' },
+      { color: "#ff4d6d", svg: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="16" cy="16" r="11"/></svg>' },
+      { color: "#4da8da", svg: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="7" x2="25" y2="25"/><line x1="25" y1="7" x2="7" y2="25"/></svg>' },
+      { color: "#e07be0", svg: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="6" width="20" height="20" rx="2"/></svg>' }
+    ];
+
+    function initBackgroundSymbols() {
+      const container = document.getElementById("bgSymbols");
+      container.innerHTML = "";
+      for (let i = 0; i < 16; i++) {
+        const item = bgSymbolTypes[i % bgSymbolTypes.length];
+        const el = document.createElement("div");
+        el.className = "floating-symbol";
+        const size = 18 + Math.random() * 24;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${Math.random() * 94}%`;
+        el.style.color = item.color;
+        el.style.animationDuration = `${13 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 22}s`;
+        el.innerHTML = item.svg;
+        container.appendChild(el);
+      }
+    }
+
+    /* =========================================================================
+       PARTIKEL-EXPLOSION (△ ○ ✕ □)
+       ========================================================================= */
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animFrameId = null;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function spawnParticles(cx, cy) {
+      const types = ["triangle", "circle", "cross", "square"];
+      const colors = {
+        triangle: "#00e676",
+        circle: "#ff4d6d",
+        cross: "#4da8da",
+        square: "#e07be0"
+      };
+
+      for (let i = 0; i < 44; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.4 + Math.random() * 8;
+        const type = types[i % types.length];
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: 8 + Math.random() * 10,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.15,
+          alpha: 1,
+          decay: 0.013 + Math.random() * 0.012,
+          type,
+          color: colors[type]
+        });
+      }
+
+      if (!animFrameId) {
+        animateParticles();
+      }
+    }
+
+    function drawParticle(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+
+      const s = p.size;
+      ctx.beginPath();
+      if (p.type === "triangle") {
+        ctx.moveTo(0, -s * 0.58);
+        ctx.lineTo(s * 0.58, s * 0.48);
+        ctx.lineTo(-s * 0.58, s * 0.48);
+        ctx.closePath();
+      } else if (p.type === "circle") {
+        ctx.arc(0, 0, s * 0.48, 0, Math.PI * 2);
+      } else if (p.type === "cross") {
+        const d = s * 0.45;
+        ctx.moveTo(-d, -d);
+        ctx.lineTo(d, d);
+        ctx.moveTo(d, -d);
+        ctx.lineTo(-d, d);
+      } else if (p.type === "square") {
+        ctx.rect(-s * 0.44, -s * 0.44, s * 0.88, s * 0.88);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.11;
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        } else {
+          drawParticle(p);
+        }
+      }
+
+      if (particles.length > 0) {
+        animFrameId = requestAnimationFrame(animateParticles);
+      } else {
+        animFrameId = null;
+      }
+    }
+
+    /* =========================================================================
+       AUFDECK- & REPLAY-LOGIK
+       ========================================================================= */
+    function revealVoucher() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      playConsoleChime();
+      startCard.classList.add("opening");
+
+      setTimeout(() => {
+        flashOverlay.classList.remove("active");
+        shockwave.classList.remove("active");
+        void flashOverlay.offsetWidth;
+        flashOverlay.classList.add("active");
+        shockwave.classList.add("active");
+
+        spawnParticles(window.innerWidth / 2, window.innerHeight / 2);
+      }, 240);
+
+      setTimeout(() => {
+        startCard.classList.add("hidden");
+        startCard.classList.remove("opening");
+        voucherCard.classList.add("visible");
+        replayBtn.classList.remove("hidden-btn");
+        isAnimating = false;
+      }, 480);
+    }
+
+    startCard.addEventListener("click", revealVoucher);
+    startCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        revealVoucher();
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      voucherCard.classList.remove("visible");
+      replayBtn.classList.add("hidden-btn");
+      startCard.classList.remove("hidden");
+    });
+
+    /* =========================================================================
+       START BEIM LADEN
+       ========================================================================= */
+    window.onload = function () {
+      resizeCanvas();
+      initBackgroundSymbols();
+    };
+  </script>
+</body>
+</html>
